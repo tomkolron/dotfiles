@@ -1,0 +1,23 @@
+# terminal emulator - alacritty with tmux last session
+super + shift + Return 
+  alacritty -e tmux a
+
+# terminal emulator - just alacritty 
+super + shift + t
+  alacritty
+
+# rofi - grave=~ {clipboard, drun, windows,calculator}
+# super + a ; {a,1,Tab,c} 
+#   rofi {-modi "clipboard:greenclip print" -show clipboard -run-command '\{cmd\}',-show drun -show-icons,-show window,-show calc -modi calc -no-show-match -no-sort -calc-command "echo -n '\{result\}' | xclip"}
+
+super + o
+  rofi -show drun
+
+# list keybinding
+super + shift + slash
+  $HOME/Scripts/sxhkd-help.sh 
+
+# make sxhkd reload its configuration files
+super + shift + Escape
+	pkill -USR1 -x sxhkd
+
