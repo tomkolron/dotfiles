@@ -1,11 +1,10 @@
 window:
   padding:
-    x: 5
-    y: 5
+    x: 0
+    y: 0
   class:
     instance: Alacritty
     general: Alacritty
-  opacity: 1
 
 scrolling:
   history: 10000
@@ -25,12 +24,12 @@ font:
   bold_italic:
     family: Hack Nerd Font
     style: BoldItalic
-  size: 12
+  size: 10
 draw_bold_text_with_bright_colors: true
 
 colors:
   primary:
-    background: "#11121D"
+    background: "#1A1925"
     foreground: "#a9b1d6"
   normal:
     black: "#32344a"
@@ -59,4 +58,3 @@ shell:
 
 key_bindings:
   - { key: Return, mods: Super|Shift, action: SpawnNewInstance }
-
