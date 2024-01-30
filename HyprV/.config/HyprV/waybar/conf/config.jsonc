@@ -30,7 +30,6 @@
         "tray",
         "custom/weather",
         "custom/myhyprv",
-        "custom/light_dark"
     ],
 
     "include": [
