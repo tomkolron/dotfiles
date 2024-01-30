@@ -28,8 +28,7 @@
         "pulseaudio",
         "pulseaudio#microphone",
         "tray",
-        "custom/weather",
-        "custom/myhyprv",
+        "custom/weather"
     ],
 
     "include": [
