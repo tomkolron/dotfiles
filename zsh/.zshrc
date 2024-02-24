@@ -62,6 +62,7 @@ preexec() { echo -ne '\e[5 q' ;} # Use beam shape cursor for each new prompt.
 
 # update $PATH
 export PATH="$HOME/.local/bin/:$PATH"
+export PATH=$PATH:$HOME/.cargo/bin
 
 # Load zsh-syntax-highlighting; should be last.
 # install with: "sudo pacman -S zsh-syntax-highlighting" or get the plugin with: git clone https://github.com/zsh-users/zsh-syntax-highlighting.git
@@ -70,4 +71,3 @@ source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zs
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh 2>/dev/null
 
 # load rust
-source "$HOME/.cargo/bin"

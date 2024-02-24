@@ -11,5 +11,7 @@ alias ntemp='nvim ~/DevLab/temp/'
 alias nvim_php='nvim ${PWD##*/}.php' 
 alias timestamp="date +%s | xclip -selection clipboard && notify-send \"timestamp copy to clipbaord\""
 alias zipf='zipfolder'
-alias la='ls -A'
+alias la='ls --color -A'
+alias ls='ls --color'
+alias passgen='python3 ~/zsh_scripts/pass-gen.py'
 function copycat() { cat "$1" | xclip -selection clipboard }
