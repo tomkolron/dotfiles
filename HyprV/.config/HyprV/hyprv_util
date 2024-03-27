@@ -111,7 +111,7 @@ switch_version() {
 }
 
 switch_keyboard() {
-    hyprctl switchxkblayout $SET_KB next
+    hyprctl switchxkblayout foostan-corne next
 }
 
 if [[ "$1" == "vswitch" ]]; then
