@@ -59,6 +59,7 @@ tooltip label{
 #custom-power_btn,
 #custom-power_profile,
 #custom-weather,
+#hyprland-language,
 #window,
 #cpu,
 #disk,
@@ -84,7 +85,7 @@ tooltip label{
     border-radius: 50px 0px 0px 50px;
 }
 
-#custom-light_dark, #custom-power_btn, #workspaces, #pulseaudio.microphone, #battery, #disk {
+#custom-power_btn, #workspaces, #pulseaudio.microphone, #battery, #disk, #custom-weather {
     border-radius: 0px 50px 50px 0px;
     margin-right: 10px;
 }
