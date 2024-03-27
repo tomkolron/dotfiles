@@ -1,6 +1,6 @@
 {
     "clock": {
-        "format": "{:%I:%M%p}",
+        "format": "{:%I:%M%p / %A %B %e %Y}",
         "tooltip-format": "{: %A, %B %e %Y}"
     },
 

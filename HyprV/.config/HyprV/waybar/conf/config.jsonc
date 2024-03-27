@@ -22,23 +22,29 @@
     ],
     "modules-right": [
         "temperature",
-        "custom/power_profile",
         "battery",
         "backlight",
         "pulseaudio",
         "pulseaudio#microphone",
         "tray",
+	"hyprland/language",
         "custom/weather"
     ],
 
     "include": [
         "~/.config/HyprV/waybar/conf/mesu.jsonc",
-        "~/.config/HyprV/waybar/conf/asus-rog.jsonc",
         "~/.config/HyprV/waybar/conf/hyprv-util.jsonc"
     ],
 
     "hyprland/window": {
         "format": "{}"
+    },
+
+    "hyprland/language": {
+        "interval": 30,
+        "format": " {}",
+        "keyboard-name": "foostan-corne",
+        "signal": 8
     },
 
     "custom/launch_wofi": {
