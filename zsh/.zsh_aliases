@@ -14,4 +14,5 @@ alias zipf='zipfolder'
 alias la='ls --color -A'
 alias ls='ls --color'
 alias passgen='python3 ~/zsh_scripts/pass-gen.py'
+alias chrome='google-chrome-stable'
 function copycat() { cat "$1" | xclip -selection clipboard }
