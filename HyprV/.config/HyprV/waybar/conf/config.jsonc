@@ -27,7 +27,7 @@
         "pulseaudio",
         "pulseaudio#microphone",
         "tray",
-	"hyprland/language",
+	    "hyprland/language",
         "custom/weather"
     ],
 
