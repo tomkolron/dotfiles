@@ -3,7 +3,9 @@ alias tmux="tmux -u"
 alias lspt="sh ~/Scripts/launchspt.sh"
 alias song_notify="sh ~/Scripts/songnotification.sh"
 alias wttr="curl wttr.in/Atlit"
-alias fcd='cd $(find $HOME/dev/ -type d 2>&1 | grep -v "Permission denied" | fzf)'
+alias fcd='cd $(find $HOME/dev/ -type l,d 2>&1 | grep -v "Permission denied" | fzf)'
+alias ccd='cd $(find $HOME/.config/ -type l,d 2>&1 | grep -v "Permission denied" | fzf)'
+alias lcd='cd $(find ./$1 -type l,d 2>&1 | grep -v "Permission denied" | fzf)'
 alias zcd='cd $(zoxide query -l | fzf)'
 alias tcd='sh ~/.scripts/t.sh'
 alias cht='sh ~/.scripts/cheat.sh'
@@ -15,4 +17,7 @@ alias la='ls --color -A'
 alias ls='ls --color'
 alias passgen='python3 ~/zsh_scripts/pass-gen.py'
 alias chrome='google-chrome-stable'
+alias update='yes | sudo pacman -Syyu && curl -d "Pacman is done updating" ntfy.sh/toms_topic || curl -d "Pacman update failed" ntfy.sh/toms_topic'
+alias update_aur='yes | paru -Syyu && curl -d "Paru is done updating" ntfy.sh/toms_topic || curl -d "Paru update failed" ntfy.sh/toms_topic'
 function copycat() { cat "$1" | xclip -selection clipboard }
+
