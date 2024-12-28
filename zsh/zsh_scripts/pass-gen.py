@@ -11,6 +11,6 @@ chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!@#$%^&*(
 password = ""
 length = args[1] 
 
-for i in range(0,int(length)):
+for i in range(0,int(length)-1):
     password = password + random.choice(chars)
 print(password)
