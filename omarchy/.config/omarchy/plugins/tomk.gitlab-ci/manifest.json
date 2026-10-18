@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "tomk.gitlab-ci",
+  "name": "GitLab CI",
+  "version": "1.0.0",
+  "author": "tomk",
+  "description": "Nexora pipelines running on this machine's GitLab runner, with a popup of their jobs.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "GitLab CI",
+    "description": "Pipeline progress and running jobs on the local GitLab runner.",
+    "category": "Info",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
