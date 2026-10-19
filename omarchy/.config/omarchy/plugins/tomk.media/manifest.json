@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "tomk.media",
+  "name": "Now Playing",
+  "version": "1.0.0",
+  "author": "tomk",
+  "description": "Album art of the current track in the bar, with a popup of the song and playback controls.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Now Playing",
+    "description": "Album art in the bar; click for song info, previous, play/pause and next.",
+    "category": "Media",
+    "allowMultiple": false,
+    "defaultSection": "center"
+  }
+}
