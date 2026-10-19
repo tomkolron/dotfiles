@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Turn off the RGB (keyboard + motherboard/fans) and the screen without suspending, so
+# background work keeps running. Hyprland wakes the screen on input; the RGB comes back with it.
+
+profile=${1:-default}
+
+# hold a sleep inhibitor until the screen wakes, so nothing can suspend the machine meanwhile
+if [ -z "$LIGHTS_OUT_INHIBITED" ]; then
+  LIGHTS_OUT_INHIBITED=1 exec systemd-inhibit --what=sleep --mode=block --who=lights-out \
+    --why="Lights out: keep background work running" "$0" "$@"
+fi
+
+exec {lock_fd}>"${XDG_RUNTIME_DIR:-/tmp}/lights-out.lock"
+flock -n "$lock_fd" || exit 0
+
+log() { logger -t lights-out "$*"; }
+
+screen_on() {
+  hyprctl monitors -j | jq -e '[.[] | select(.disabled == false)] | all(.dpmsStatus)' >/dev/null
+}
+
+log "lights off"
+# the keyboard's Rainbow Wave ignores colors so it needs Direct, while the motherboard
+# (fan headers) ignores colors sent in Direct and only goes dark in Static
+openrgb -d "SteelSeries Apex 3 TKL" -m direct -c 000000 -d "A520I AC" -m static -c 000000 >/dev/null 2>&1
+# let the keys of the binding be released first, or that keypress wakes the screen right away
+sleep 0.5
+omarchy-brightness-display off
+
+# the key release or mouse jitter can wake the screen straight away, so for a short grace
+# period put it back to sleep instead of treating that as the user coming back
+grace_until=$((SECONDS + 2))
+while (( SECONDS < grace_until )); do
+  if screen_on; then
+    log "woke during grace period, turning the screen off again"
+    omarchy-brightness-display off
+  fi
+  sleep 0.2
+done
+
+until screen_on; do
+  sleep 1
+done
+
+log "screen woke, restoring profile $profile"
+openrgb --profile "$profile" >/dev/null 2>&1
