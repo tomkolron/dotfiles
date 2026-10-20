@@ -13,12 +13,20 @@ BarWidget {
   moduleName: "tomk.media"
 
   readonly property var players: Mpris.players ? Mpris.players.values : []
-  // the playing player wins, then Spotify, then anything with a track loaded
+  // Spotify also registers a "Chromium" player for the same track that has no
+  // art and can't skip, so rank players: playing, then controllable, then art.
+  // A strict max keeps the pick stable instead of flipping between the two.
+  function score(p) {
+    return (p.isPlaying ? 4 : 0) + (p.canGoNext ? 2 : 0) + (p.trackArtUrl ? 1 : 0)
+  }
   readonly property var player: {
-    var withTrack = players.filter(function(p) { return p.trackTitle || p.trackArtist })
-    return withTrack.find(function(p) { return p.isPlaying })
-      || withTrack.find(function(p) { return p.identity === "Spotify" })
-      || withTrack[0] || null
+    var best = null
+    for (var i = 0; i < players.length; i++) {
+      var p = players[i]
+      if (!p || !(p.trackTitle || p.trackArtist)) continue
+      if (!best || score(p) > score(best)) best = p
+    }
+    return best
   }
 
   readonly property bool hasMedia: player !== null && (player.trackTitle || player.trackArtist)
