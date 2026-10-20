@@ -1,0 +1,77 @@
+#!/usr/bin/python3
+"""Play a sound for every desktop notification.
+
+The Omarchy shell's notification daemon has no sound support, so this watches
+the session bus for Notify calls and plays one itself. Silent while Do Not
+Disturb is on, for notifications that ask for no sound (suppress-sound) or
+only update an earlier one, and for apps in MUTED. Bursts are rate limited
+to one sound per GAP seconds. Runs as the notification-sound user service.
+"""
+
+import subprocess
+import time
+
+from gi.repository import Gio, GLib
+
+SOUNDS = "/usr/share/sounds/freedesktop/stereo/"
+SOUND = SOUNDS + "message-new-instant.oga"
+CRITICAL_SOUND = SOUNDS + "dialog-warning.oga"
+# Apps whose notifications stay silent (matched against the app name).
+MUTED = {"Spotify"}
+GAP = 1.5
+
+MATCH = "type='method_call',interface='org.freedesktop.Notifications',member='Notify'"
+
+last_played = 0.0
+
+
+def dnd_on():
+    try:
+        out = subprocess.run(["omarchy-shell", "notifications", "isDnd"],
+                             capture_output=True, text=True, timeout=2).stdout
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return out.strip() == "on"
+
+
+def on_notify(app, replaces_id, hints):
+    global last_played
+    if app in MUTED or replaces_id or hints.get("suppress-sound"):
+        return
+    now = time.monotonic()
+    if now - last_played < GAP or dnd_on():
+        return
+    last_played = now
+    sound = hints.get("sound-file") or (CRITICAL_SOUND if hints.get("urgency") == 2 else SOUND)
+    subprocess.Popen(["pw-play", sound], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def on_message(connection, message, incoming):
+    # Returning None drops a message, so let our own calls and their replies
+    # through but swallow the monitored ones: GDBus mustn't answer calls meant
+    # for others.
+    if not incoming or message.get_message_type() in (
+            Gio.DBusMessageType.METHOD_RETURN, Gio.DBusMessageType.ERROR):
+        return message
+    if message.get_member() == "Notify" and message.get_body() is not None:
+        app, replaces_id, _icon, _summary, _body, _actions, hints, _timeout = message.get_body().unpack()
+        GLib.idle_add(on_notify, app, replaces_id, hints)
+    return None
+
+
+def main():
+    address = Gio.dbus_address_get_for_bus_sync(Gio.BusType.SESSION, None)
+    connection = Gio.DBusConnection.new_for_address_sync(
+        address,
+        Gio.DBusConnectionFlags.AUTHENTICATION_CLIENT | Gio.DBusConnectionFlags.MESSAGE_BUS_CONNECTION,
+        None, None)
+    connection.add_filter(on_message)
+    connection.call_sync(
+        "org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus.Monitoring",
+        "BecomeMonitor", GLib.Variant("(asu)", ([MATCH], 0)),
+        None, Gio.DBusCallFlags.NONE, -1, None)
+    GLib.MainLoop().run()
+
+
+if __name__ == "__main__":
+    main()
