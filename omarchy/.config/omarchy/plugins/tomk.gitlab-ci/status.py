@@ -132,6 +132,11 @@ def main():
                 if str(p["id"]) in was_active and p["status"] in FINISHED:
                     notify(describe(p))
 
+        # Every pipeline that's been active since the runner was last idle, so
+        # the bar can count how many of a burst of MR pipelines are finished.
+        batch = sorted(set(state.get("batch", []) if state and was_active else [])
+                       | {str(p["id"]) for p in active}) if active else []
+
         finished = next((p for p in pipelines if p["status"] in FINISHED), None)
         runner = api(f"runners/{RUNNER_ID}")
     except (subprocess.CalledProcessError, ValueError, KeyError):
@@ -145,9 +150,11 @@ def main():
         "checked": now,
         "runner": {"status": runner["status"]},
         "active": active,
+        "batch": {"done": len(batch) - len(active), "total": len(batch)},
         "last": describe(finished) if finished else None,
     })
-    save_state({"checked": now, "active": [str(p["id"]) for p in active], "output": output})
+    save_state({"checked": now, "active": [str(p["id"]) for p in active],
+                "batch": batch, "output": output})
     print(output)
 
 
