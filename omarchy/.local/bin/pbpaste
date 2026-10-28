@@ -1,0 +1,3 @@
+#!/bin/sh
+# macOS-style clipboard helper for Wayland
+exec wl-paste --no-newline "$@"
